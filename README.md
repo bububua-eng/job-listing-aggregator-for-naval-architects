@@ -19,6 +19,16 @@ The board runs as a Claude artifact. Its link opens on a phone or a computer.
 - **Refresh list** reloads `jobs.json` and any jobs stored in the artifact's database.
 - **Search the web for new jobs** asks Claude to run a web search and saves new finds to the artifact's database. These appear under "Live search". Only claude.ai can run this, so it doesn't work in a plain browser.
 
+## GitHub Pages
+
+`.github/workflows/pages.yml` publishes `site/` to GitHub Pages on every push to `main` that changes `site/`. You can also start it by hand from the Actions tab.
+
+One-time setup in GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**. On a free GitHub account, Pages only works for public repositories.
+
+Once it's set up, the site is at `https://bububua-eng.github.io/job-listing-aggregator-for-naval-architects/`.
+
+On GitHub Pages, **Refresh list** reloads `jobs.json` as of the latest push. The **Search the web for new jobs** button is hidden there, because it needs claude.ai.
+
 ## Run locally
 
 ```bash

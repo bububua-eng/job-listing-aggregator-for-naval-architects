@@ -128,7 +128,8 @@ header{padding-top:16px}header p{font-size:15px}.stats{display:grid;grid-templat
 <footer>
  <h3>How this list works</h3>
  <p>Every listing links to the page where it was found. Dates come from that page. Listings without a confirmed date say "check date", so open the link before you apply. Naukri and LinkedIn often keep old postings online, and government notices close on the last date shown.</p>
- <p><b>Refresh list</b> loads the latest saved list. <b>Search the web for new jobs</b> asks Claude to look for openings that aren't on the list yet and saves the ones it finds. Check those carefully: they come straight from a web search.</p>
+ <p><b>Refresh list</b> loads the latest saved list.</p>
+ <p id="liveNote" hidden><b>Search the web for new jobs</b> asks Claude to look for openings that aren't on the list yet and saves the ones it finds. Check those carefully: they come straight from a web search.</p>
  <p>Coming next: emailing recruiters and tailoring your resume for each job.</p>
  <p id="upd"></p>
 </footer>
@@ -273,7 +274,7 @@ refresh();
 (async()=>{
  const c=window.claude;if(!c?.use)return;
  c.use('db').then(async d=>{if(d){db=d;await loadDb();merge()}}).catch(()=>{});
- c.use('sample').then(async s=>{if(!s)return;try{const l=await s.limits();if(l?.webSearch===false)return}catch{}sample=s;$('live').hidden=false}).catch(()=>{});
+ c.use('sample').then(async s=>{if(!s)return;try{const l=await s.limits();if(l?.webSearch===false)return}catch{}sample=s;$('live').hidden=false;$('liveNote').hidden=false}).catch(()=>{});
 })();
 }
 </script>
