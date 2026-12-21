@@ -1,5 +1,11 @@
 # Job listing aggregator for naval architects
 
+## 👉 [Open the job board](https://bububua-eng.github.io/job-listing-aggregator-for-naval-architects/)
+
+**https://bububua-eng.github.io/job-listing-aggregator-for-naval-architects/**
+
+Works on a phone. In the browser menu, tap **Add to Home screen** to open it like an app.
+
 A phone-friendly job board that lists open naval architecture, ship design, hull structure and stability jobs in India. Jobs come from LinkedIn, Naukri, government and PSU shipyard notices, company career sites and other job boards.
 
 The board runs as a Claude artifact. Its link opens on a phone or a computer.
