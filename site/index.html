@@ -130,6 +130,7 @@ header{padding-top:16px}header p{font-size:15px}.stats{display:grid;grid-templat
  <p>Every listing links to the page where it was found. Dates come from that page. Listings without a confirmed date say "check date", so open the link before you apply. Naukri and LinkedIn often keep old postings online, and government notices close on the last date shown.</p>
  <p><b>Refresh list</b> loads the latest saved list.</p>
  <p id="liveNote" hidden><b>Search the web for new jobs</b> asks Claude to look for openings that aren't on the list yet and saves the ones it finds. Check those carefully: they come straight from a web search.</p>
+ <p>New jobs are added every morning and marked <b>New</b> for three days.</p>
  <p>Coming next: emailing recruiters and tailoring your resume for each job.</p>
  <p id="upd"></p>
 </footer>
@@ -139,10 +140,12 @@ header{padding-top:16px}header p{font-size:15px}.stats{display:grid;grid-templat
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>/^https:\/\//i.test(u||'')?u:'';
-const SOURCES=['All','Govt / PSU','LinkedIn','Naukri','Company site','Other boards','Live search','Saved','Applied'];
+const SOURCES=['All','New','Govt / PSU','LinkedIn','Naukri','Company site','Other boards','Live search','Saved','Applied'];
 let jobs=[],fileJobs=[],dbJobs=[],src='All',db=null,sample=null,updated='';
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let saved=new Set(store.get('nj_saved',[])),applied=new Set(store.get('nj_applied',[]));
+const lastVisit=store.get('nj_last_visit','');
+const isNew=j=>{const a=parseDay(j.added);return !!a&&(today()-a)/864e5<=3};
 
 const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
 const parseDay=s=>{if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
@@ -167,12 +170,13 @@ function filtered(){
  let r=jobs.filter(j=>{
   if(src==='Saved'&&!saved.has(j.id))return false;
   if(src==='Applied'&&!applied.has(j.id))return false;
-  if(!['All','Saved','Applied'].includes(src)&&bucket(j)!==src)return false;
+  if(src==='New'&&!isNew(j))return false;
+  if(!['All','New','Saved','Applied'].includes(src)&&bucket(j)!==src)return false;
   if(loc&&cityOf(j)!==loc)return false;
   if(ex){const m=minExp(j);if(m!==null&&m>+ex)return false}
   if(q&&!Object.values(j).join(' ').toLowerCase().includes(q))return false;
   return true});
- const key=j=>j.posted_date||'';
+ const key=j=>(j.added||'0000-00-00')+(j.posted_date||'0000-00-00');
  if(so==='new')r.sort((a,b)=>key(b).localeCompare(key(a)));
  if(so==='close')r.sort((a,b)=>(daysLeft(a)??9999)-(daysLeft(b)??9999));
  if(so==='co')r.sort((a,b)=>String(a.company).localeCompare(String(b.company)));
@@ -181,7 +185,7 @@ function filtered(){
 
 function card(j){
  const d=daysLeft(j),b=bucket(j);
- const tags=[`<span class="tag${j.category==='govt'?' gov':''}">${esc(b)}</span>`,
+ const tags=[isNew(j)?'<span class="tag applied">New</span>':'',`<span class="tag${j.category==='govt'?' gov':''}">${esc(b)}</span>`,
   j.company_type?`<span class="tag">${esc(j.company_type)}</span>`:'',
   j.verified?'<span class="tag ok">Date confirmed</span>':'<span class="tag warn">Check date</span>',
   d!==null&&d<=7?`<span class="tag gov">${d===0?'Closes today':'Closes in '+d+' day'+(d>1?'s':'')}</span>`:'',
@@ -225,7 +229,9 @@ async function refresh(){
  const b=$('refresh');b.disabled=true;$('status').textContent='Refreshing…';
  await Promise.all([loadFile(),loadDb()]);merge();
  b.disabled=false;
- $('status').textContent=`${jobs.length} open listings · refreshed ${new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})}`;
+ const fresh=lastVisit?jobs.filter(j=>j.added&&j.added>lastVisit).length:0;
+ $('status').textContent=`${jobs.length} open listings${fresh?` · ${fresh} new since your last visit`:''} · refreshed ${new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})}`;
+ const t=today();store.set('nj_last_visit',`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`);
 }
 
 async function liveSearch(){
@@ -236,11 +242,11 @@ async function liveSearch(){
  try{
   const res=await sample.json(prompt,{webSearch:true,modelTier:'default'});
   const arr=(Array.isArray(res)?res:res?.jobs||[]).filter(j=>j&&safeUrl(j.url)&&!jobs.some(k=>k.url===j.url));
-  const stamp=new Date().toISOString().slice(0,10);
+  const t0=today(),stamp=`${t0.getFullYear()}-${String(t0.getMonth()+1).padStart(2,'0')}-${String(t0.getDate()).padStart(2,'0')}`;
   let n=0;
   for(const j of arr){
    const id='live-'+Array.from(j.url).reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7).toString(36);
-   const rec={role:String(j.role||'Naval architect role'),company:String(j.company||''),company_type:String(j.company_type||''),category:j.category==='govt'?'govt':'private',location:String(j.location||''),exp_asked:String(j.exp_asked||''),qualification:String(j.qualification||''),posted:String(j.posted||''),posted_date:stamp,last_date:/^\d{4}-\d{2}-\d{2}$/.test(j.last_date||'')?j.last_date:'',url:j.url,jd_text:String(j.jd_text||''),notes:'Found by live web search on '+stamp+'. '+String(j.notes||''),source:'Live search',verified:false,id};
+   const rec={role:String(j.role||'Naval architect role'),company:String(j.company||''),company_type:String(j.company_type||''),category:j.category==='govt'?'govt':'private',location:String(j.location||''),exp_asked:String(j.exp_asked||''),qualification:String(j.qualification||''),posted:String(j.posted||''),posted_date:stamp,added:stamp,last_date:/^\d{4}-\d{2}-\d{2}$/.test(j.last_date||'')?j.last_date:'',url:j.url,jd_text:String(j.jd_text||''),notes:'Found by live web search on '+stamp+'. '+String(j.notes||''),source:'Live search',verified:false,id};
    dbJobs.push(rec);n++;
    if(db){try{const {id:_,...doc}=rec;await db.doc('jobs/'+id).set(doc)}catch(e){}}
   }

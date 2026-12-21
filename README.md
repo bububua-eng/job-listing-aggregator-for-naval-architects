@@ -15,10 +15,22 @@ The board runs as a Claude artifact. Its link opens on a phone or a computer.
 | Path | What it is |
 |---|---|
 | `site/index.html` | The page: filters (search, location, experience, source), job cards with an apply link, Save / Mark applied, a **Refresh list** button and a **Search the web for new jobs** button |
-| `site/jobs.json` | The job list the page loads |
-| `scripts/build_jobs.py` | Builds `site/jobs.json`. Edit the entries in it, then run `python3 scripts/build_jobs.py` |
+| `site/jobs.json` | The job list the page loads. This is the master list. |
+| `scripts/merge_jobs.py` | Adds new jobs to `site/jobs.json`: skips duplicates, stamps the date added, removes expired listings |
+| `job-hunt/daily-search.md` | Instructions the daily scheduled search follows |
 | `job-hunt/profile.md` | The search profile: target titles, skills, locations, experience band |
 | `job-hunt/jobs-YYYY-MM-DD.md` | The job list from each search run |
+
+## Daily new-job notifications
+
+A scheduled Claude task runs every morning (about 7:45 AM India time). It:
+
+1. Searches LinkedIn, Naukri, government and PSU notices, company career sites and other boards, following `job-hunt/daily-search.md`.
+2. Adds new jobs with `scripts/merge_jobs.py` and pushes them, so GitHub Pages updates the site.
+3. Opens a GitHub issue listing the new jobs.
+4. Sends a notification to the owner's phone through the Claude app.
+
+On the site, newly found jobs show a **New** badge for three days, and the **New** filter lists only them.
 
 ## How refresh works
 
