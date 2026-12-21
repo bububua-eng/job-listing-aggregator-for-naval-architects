@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naval architect jobs</title>
+<meta name="claude:search" content="A mobile-friendly job board listing open naval architecture and ship design vacancies in India from LinkedIn, Naukri, government and PSU shipyard notifications and company career sites. Filter by source, location and experience, open the apply link, save or mark jobs applied, and refresh for newly found openings. Looks like a deep-sea blueprint with a hull lines drawing in the header.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--sea:#0a2540;--sky:#8fd3ff;--pink:#ff5c8a;
+--bg:light-dark(#f4f8fb,#071a2e);--card:light-dark(#ffffff,#0d2a47);--ink:light-dark(#0a2540,#e8f2fa);--mute:light-dark(#4a6178,#9db4c8);--line:light-dark(#d6e2ec,#1d3d5e);--chip:light-dark(#e6f0f7,#123454)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+header{background:var(--sea);color:#fff;padding:20px 16px 0;position:relative;overflow:hidden}
+.wrap{max-width:1240px;margin:0 auto}
+header h1{font-weight:300;font-size:clamp(32px,7vw,52px);line-height:1.05;margin:0 0 6px}
+header p{margin:0;color:#cfe6f7;max-width:60ch}
+.hull{display:block;width:100%;height:auto;max-height:150px;margin-top:10px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 0;font-size:15px;color:#cfe6f7}
+.stats b{display:block;font-size:28px;font-weight:600;color:#fff;line-height:1.1}
+.stats .acc b{color:var(--pink)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+button,.btn{font:inherit;font-weight:600;font-size:16px;min-height:44px;padding:10px 16px;border-radius:10px;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.primary{background:var(--pink);color:#fff}
+.ghost{background:transparent;color:#fff;border:1.5px solid var(--sky)}
+button[disabled]{opacity:.6;cursor:progress}
+#status{font-size:14px;color:#cfe6f7;margin:10px 0 0;min-height:1.4em}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px}
+.bar .wrap{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:8px}
+input,select{font:inherit;font-size:16px;min-height:44px;width:100%;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 4px;max-width:1240px;margin:0 auto;scrollbar-width:none}
+.chips button{flex:none;background:var(--chip);color:var(--ink);font-weight:600;font-size:15px;padding:8px 14px}
+.chips button[aria-pressed=true]{background:var(--sea);color:#fff}
+:root[data-theme=dark] .chips button[aria-pressed=true]{background:var(--sky);color:var(--sea)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chips button[aria-pressed=true]{background:var(--sky);color:var(--sea)}}
+main{padding:8px 16px 40px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px;max-width:1240px;margin:0 auto}
+.job{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.job h2{font-size:19px;line-height:1.25;margin:0;font-weight:700}
+.co{font-weight:600;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:2px 8px;border-radius:6px;background:var(--chip);white-space:nowrap}
+.tag.gov{background:#ffe3ec;color:#8a0f35}
+.tag.warn{background:#fff2cc;color:#6b4e00}
+.tag.ok{background:#d9f2ff;color:#04405f}
+.tag.applied{background:var(--pink);color:#fff}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:0;font-size:15px}
+dt{color:var(--mute)}dd{margin:0}
+.jd{font-size:15px;margin:0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.job.open .jd{display:block}
+.more{background:none;color:var(--mute);padding:0;min-height:32px;font-size:14px;justify-content:flex-start}
+.note{font-size:13px;color:var(--mute);margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.apply{background:var(--sea);color:#fff;flex:1 1 140px}
+:root[data-theme=dark] .apply{background:var(--sky);color:var(--sea)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .apply{background:var(--sky);color:var(--sea)}}
+.small{background:var(--chip);color:var(--ink);font-size:14px;padding:8px 12px}
+.small[aria-pressed=true]{background:var(--pink);color:#fff}
+.alts{font-size:13px;color:var(--mute)}
+.alts a{word-break:break-all}
+.empty{text-align:center;color:var(--mute);padding:40px 0;grid-column:1/-1}
+footer{max-width:1240px;margin:0 auto;padding:0 16px 40px;font-size:14px;color:var(--mute)}
+footer h3{font-size:16px;color:var(--ink);margin:18px 0 4px}
+@media(max-width:720px){.bar .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}.bar .wrap #q{grid-column:1/-1}.bar select{padding:8px 6px;font-size:15px}
+header{padding-top:16px}header p{font-size:15px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;font-size:13px;line-height:1.25}.stats b{font-size:24px}
+.actions button{flex:1 1 150px;padding:10px 12px}.hull{max-height:70px}}
+@media(max-width:900px){.bar{position:static}}
+@media(prefers-reduced-motion:no-preference){.job{transition:border-color .2s}.job:hover{border-color:var(--sky)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <h1>Naval architect jobs</h1>
+  <p>Ship design, hull and stability roles in India with applications still open. Collected from LinkedIn, Naukri, government and PSU shipyard notices, and company career sites.</p>
+  <div class="stats">
+   <div><b id="sTotal">–</b>open listings</div>
+   <div><b id="sGov">–</b>govt / PSU</div>
+   <div class="acc"><b id="sSoon">–</b>closing in 7 days</div>
+   <div><b id="sSaved">0</b>saved</div>
+  </div>
+  <div class="actions">
+   <button id="refresh" class="primary" type="button">↻ Refresh list</button>
+   <button id="live" class="ghost" type="button" hidden>Search the web for new jobs</button>
+  </div>
+  <p id="status">Loading jobs…</p>
+  <svg class="hull" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
+   <g fill="none" stroke="#8fd3ff" stroke-width="1.4" opacity=".75">
+    <path d="M0 40H1200M0 70H1200M0 100H1200M0 130H1200" stroke-dasharray="4 6" opacity=".45"/>
+    <path d="M60 40 C200 40 260 135 420 138 L900 138 C1030 138 1110 90 1150 40"/>
+    <path d="M90 40 C220 46 280 120 430 124 L890 124 C1010 122 1090 84 1130 40"/>
+    <path d="M120 40 C240 52 300 104 440 108 L880 108 C990 106 1070 76 1110 40"/>
+    <path d="M150 40 C260 58 320 88 450 92 L870 92 C970 90 1050 66 1090 40"/>
+   </g>
+   <path d="M0 40H1200" stroke="#ff5c8a" stroke-width="2"/>
+   <text x="1160" y="34" fill="#ff5c8a" font-size="13" text-anchor="end" font-family="Hanken Grotesk,sans-serif">DWL</text>
+  </svg>
+ </div>
+</header>
+
+<div class="bar">
+ <div class="wrap">
+  <input id="q" type="search" placeholder="Search title, company, skill (e.g. Maxsurf, stability)" aria-label="Search jobs">
+  <select id="loc" aria-label="Location"><option value="">All locations</option></select>
+  <select id="exp" aria-label="Experience">
+   <option value="">Any experience</option>
+   <option value="1">Freshers (0–1 yr)</option>
+   <option value="2">Up to 2 yrs</option>
+   <option value="5">Up to 5 yrs</option>
+  </select>
+  <select id="sort" aria-label="Sort">
+   <option value="new">Newest first</option>
+   <option value="close">Closing soonest</option>
+   <option value="co">Company A–Z</option>
+  </select>
+ </div>
+</div>
+<div class="chips" id="chips" role="toolbar" aria-label="Filter by source"></div>
+
+<main><div id="list" aria-live="polite"></div></main>
+
+<footer>
+ <h3>How this list works</h3>
+ <p>Every listing links to the page where it was found. Dates come from that page. Listings without a confirmed date say "check date", so open the link before you apply. Naukri and LinkedIn often keep old postings online, and government notices close on the last date shown.</p>
+ <p><b>Refresh list</b> loads the latest saved list. <b>Search the web for new jobs</b> asks Claude to look for openings that aren't on the list yet and saves the ones it finds. Check those carefully: they come straight from a web search.</p>
+ <p>Coming next: emailing recruiters and tailoring your resume for each job.</p>
+ <p id="upd"></p>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//i.test(u||'')?u:'';
+const SOURCES=['All','Govt / PSU','LinkedIn','Naukri','Company site','Other boards','Live search','Saved','Applied'];
+let jobs=[],fileJobs=[],dbJobs=[],src='All',db=null,sample=null,updated='';
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let saved=new Set(store.get('nj_saved',[])),applied=new Set(store.get('nj_applied',[]));
+
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const parseDay=s=>{if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const daysLeft=j=>{const d=parseDay(j.last_date);return d?Math.round((d-today())/864e5):null};
+const fmt=s=>{const d=parseDay(s);return d?d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):(s||'')};
+const minExp=j=>{const m=String(j.exp_asked||'').match(/(\d+(?:\.\d+)?)/);if(/fresher|0\s*-|trainee|apprentice/i.test(j.exp_asked||''))return 0;return m?+m[1]:null};
+const bucket=j=>{const s=(j.source||'').toLowerCase();if(j.category==='govt')return 'Govt / PSU';if(s.includes('live'))return 'Live search';if(s.includes('linkedin'))return 'LinkedIn';if(s.includes('naukri'))return 'Naukri';if(s.includes('company')||s.includes('workday')||s.includes('career'))return 'Company site';return 'Other boards'};
+const cityOf=j=>String(j.location||'').split(/[,/;|]| or /)[0].trim();
+
+function merge(){
+ const map=new Map();
+ for(const j of [...fileJobs,...dbJobs])if(j&&j.id&&safeUrl(j.url))map.set(j.id,j);
+ jobs=[...map.values()].filter(j=>{const d=daysLeft(j);return d===null||d>=0});
+ const locs=[...new Set(jobs.map(cityOf).filter(Boolean))].sort();
+ const cur=$('loc').value;
+ $('loc').innerHTML='<option value="">All locations</option>'+locs.map(l=>`<option${l===cur?' selected':''}>${esc(l)}</option>`).join('');
+ render();
+}
+
+function filtered(){
+ const q=$('q').value.trim().toLowerCase(),loc=$('loc').value,ex=$('exp').value,so=$('sort').value;
+ let r=jobs.filter(j=>{
+  if(src==='Saved'&&!saved.has(j.id))return false;
+  if(src==='Applied'&&!applied.has(j.id))return false;
+  if(!['All','Saved','Applied'].includes(src)&&bucket(j)!==src)return false;
+  if(loc&&cityOf(j)!==loc)return false;
+  if(ex){const m=minExp(j);if(m!==null&&m>+ex)return false}
+  if(q&&!Object.values(j).join(' ').toLowerCase().includes(q))return false;
+  return true});
+ const key=j=>j.posted_date||'';
+ if(so==='new')r.sort((a,b)=>key(b).localeCompare(key(a)));
+ if(so==='close')r.sort((a,b)=>(daysLeft(a)??9999)-(daysLeft(b)??9999));
+ if(so==='co')r.sort((a,b)=>String(a.company).localeCompare(String(b.company)));
+ return r;
+}
+
+function card(j){
+ const d=daysLeft(j),b=bucket(j);
+ const tags=[`<span class="tag${j.category==='govt'?' gov':''}">${esc(b)}</span>`,
+  j.company_type?`<span class="tag">${esc(j.company_type)}</span>`:'',
+  j.verified?'<span class="tag ok">Date confirmed</span>':'<span class="tag warn">Check date</span>',
+  d!==null&&d<=7?`<span class="tag gov">${d===0?'Closes today':'Closes in '+d+' day'+(d>1?'s':'')}</span>`:'',
+  applied.has(j.id)?'<span class="tag applied">Applied</span>':''].join('');
+ const rows=[['Location',j.location],['Experience',j.exp_asked],['Qualification',j.qualification],['Salary',j.salary],['Posted',j.posted],['Last date',j.last_date?fmt(j.last_date):'']].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
+ const alts=(j.alternates||[]).map(safeUrl).filter(Boolean).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname.replace('www.',''))}</a>`).join(' · ');
+ return `<article class="job" data-id="${esc(j.id)}">
+  <h2>${esc(j.role)}</h2><div class="co">${esc(j.company)}</div>
+  <div class="tags">${tags}</div>
+  <dl>${rows}</dl>
+  ${j.jd_text?`<p class="jd">${esc(j.jd_text)}</p><button class="more" type="button" data-act="more">Show full description</button>`:''}
+  ${j.notes?`<p class="note">${esc(j.notes)}</p>`:''}
+  ${alts?`<div class="alts">Also on: ${alts}</div>`:''}
+  <div class="row">
+   <a class="btn apply" href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener">Open &amp; apply ↗</a>
+   <button class="small" type="button" data-act="save" aria-pressed="${saved.has(j.id)}">${saved.has(j.id)?'★ Saved':'☆ Save'}</button>
+   <button class="small" type="button" data-act="applied" aria-pressed="${applied.has(j.id)}">${applied.has(j.id)?'✓ Applied':'Mark applied'}</button>
+   <button class="small" type="button" data-act="copy">Copy details</button>
+  </div></article>`;
+}
+
+function render(){
+ const r=filtered();
+ $('list').innerHTML=r.length?r.map(card).join(''):'<p class="empty">No open jobs match these filters. Clear the filters or refresh the list.</p>';
+ $('sTotal').textContent=jobs.length;
+ $('sGov').textContent=jobs.filter(j=>j.category==='govt').length;
+ $('sSoon').textContent=jobs.filter(j=>{const d=daysLeft(j);return d!==null&&d<=7}).length;
+ $('sSaved').textContent=saved.size;
+ $('chips').innerHTML=SOURCES.map(s=>`<button type="button" aria-pressed="${s===src}" data-src="${esc(s)}">${esc(s)}</button>`).join('');
+ $('upd').textContent=updated?`List last updated ${updated}.`:'';
+}
+
+async function loadFile(){
+ try{const r=await fetch('jobs.json?t='+Date.now(),{cache:'no-store'});const d=await r.json();fileJobs=d.jobs||[];updated=d.updated||''}catch(e){$('status').textContent='Could not load the saved list. Try Refresh.'}
+}
+async function loadDb(){
+ if(!db)return;
+ try{const s=await db.collection('jobs').get();dbJobs=s.docs.map(d=>({...d.data(),id:d.id}))}catch(e){}
+}
+async function refresh(){
+ const b=$('refresh');b.disabled=true;$('status').textContent='Refreshing…';
+ await Promise.all([loadFile(),loadDb()]);merge();
+ b.disabled=false;
+ $('status').textContent=`${jobs.length} open listings · refreshed ${new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})}`;
+}
+
+async function liveSearch(){
+ if(!sample)return;
+ const b=$('live');b.disabled=true;$('status').textContent='Searching the web for new naval architect openings. This can take a minute…';
+ const known=jobs.map(j=>j.url).slice(0,80).join('\n');
+ const prompt=`Today is ${today().toDateString()}. Find CURRENTLY OPEN job vacancies in India (or Gulf/Singapore roles open to Indian applicants) for naval architects / ship design / hull structural / stability engineers, 0-5 years experience. Look at LinkedIn jobs, Naukri, Indeed India, government and PSU shipyards (Cochin Shipyard, Mazagon Dock, GRSE, Hindustan Shipyard, Goa Shipyard, Indian Navy, IRS, DRDO), classification societies and ship design firms. Skip any job whose URL is in this list:\n${known}\nOnly include jobs you found in search results with a real https URL. Do not invent anything. Return ONLY a JSON array (max 10) of objects with keys: role, company, company_type, category ("govt" or "private"), location, exp_asked, qualification, posted (as shown, e.g. "3 days ago"), last_date (YYYY-MM-DD or ""), url, jd_text (2-3 sentence summary), notes.`;
+ try{
+  const res=await sample.json(prompt,{webSearch:true,modelTier:'default'});
+  const arr=(Array.isArray(res)?res:res?.jobs||[]).filter(j=>j&&safeUrl(j.url)&&!jobs.some(k=>k.url===j.url));
+  const stamp=new Date().toISOString().slice(0,10);
+  let n=0;
+  for(const j of arr){
+   const id='live-'+Array.from(j.url).reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7).toString(36);
+   const rec={role:String(j.role||'Naval architect role'),company:String(j.company||''),company_type:String(j.company_type||''),category:j.category==='govt'?'govt':'private',location:String(j.location||''),exp_asked:String(j.exp_asked||''),qualification:String(j.qualification||''),posted:String(j.posted||''),posted_date:stamp,last_date:/^\d{4}-\d{2}-\d{2}$/.test(j.last_date||'')?j.last_date:'',url:j.url,jd_text:String(j.jd_text||''),notes:'Found by live web search on '+stamp+'. '+String(j.notes||''),source:'Live search',verified:false,id};
+   dbJobs.push(rec);n++;
+   if(db){try{const {id:_,...doc}=rec;await db.doc('jobs/'+id).set(doc)}catch(e){}}
+  }
+  merge();
+  $('status').textContent=n?`Found ${n} new listing${n>1?'s':''}. They're under "Live search". Check each one before you apply.`:'No new listings found this time. Try again later.';
+ }catch(e){
+  $('status').textContent=e?.code==='rate_limited'?'Too many searches for now. Try again in a while.':e?.code==='not_granted'?'Live search was not allowed.':'Live search did not work this time. Refresh still works.';
+  if(e?.code==='not_granted')b.hidden=true;
+ }
+ b.disabled=false;
+}
+
+function toggle(set,key,id){set.has(id)?set.delete(id):set.add(id);store.set(key,[...set]);render()}
+
+$('list').addEventListener('click',async e=>{
+ const btn=e.target.closest('button[data-act]');if(!btn)return;
+ const art=btn.closest('.job'),id=art.dataset.id,j=jobs.find(x=>x.id===id),a=btn.dataset.act;
+ if(a==='more'){art.classList.toggle('open');btn.textContent=art.classList.contains('open')?'Show less':'Show full description'}
+ if(a==='save')toggle(saved,'nj_saved',id);
+ if(a==='applied')toggle(applied,'nj_applied',id);
+ if(a==='copy'&&j){const t=`${j.role} — ${j.company}\nLocation: ${j.location}\nExperience: ${j.exp_asked}\n${j.last_date?'Last date: '+fmt(j.last_date)+'\n':''}${j.jd_text}\nApply: ${j.url}`;try{await navigator.clipboard.writeText(t);btn.textContent='Copied'}catch{btn.textContent='Copy failed'}setTimeout(()=>btn.textContent='Copy details',1500)}
+});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button[data-src]');if(b){src=b.dataset.src;render()}});
+for(const id of['q','loc','exp','sort'])$(id).addEventListener('input',render);
+$('refresh').addEventListener('click',refresh);
+$('live').addEventListener('click',liveSearch);
+
+addEventListener('claude:export',e=>e.detail.setRows('#list',filtered().map(j=>({Role:j.role,Company:j.company,Source:bucket(j),Location:j.location,Experience:j.exp_asked,Posted:j.posted,'Last date':j.last_date,Description:j.jd_text,Link:j.url}))));
+
+refresh();
+(async()=>{
+ const c=window.claude;if(!c?.use)return;
+ c.use('db').then(async d=>{if(d){db=d;await loadDb();merge()}}).catch(()=>{});
+ c.use('sample').then(async s=>{if(!s)return;try{const l=await s.limits();if(l?.webSearch===false)return}catch{}sample=s;$('live').hidden=false}).catch(()=>{});
+})();
+}
+</script>
+</body>
+</html>
