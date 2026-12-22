@@ -1,0 +1,40 @@
+name: Notify phone about new jobs
+
+# Sends a push notification through ntfy (https://ntfy.sh) when a push adds jobs to site/jobs.json.
+# Setup: install the ntfy app, subscribe to a private topic name, and save that name as the
+# repository secret NTFY_TOPIC (Settings → Secrets and variables → Actions → New repository secret).
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/jobs.json"]
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Find new jobs
+        id: diff
+        run: |
+          git show HEAD~1:site/jobs.json > /tmp/old.json 2>/dev/null || echo '{"jobs":[]}' > /tmp/old.json
+          python3 scripts/new_jobs_message.py /tmp/old.json site/jobs.json > /tmp/msg.txt
+          if [ -s /tmp/msg.txt ]; then echo "found=true" >> "$GITHUB_OUTPUT"; fi
+          cat /tmp/msg.txt
+      - name: Send notification
+        if: steps.diff.outputs.found == 'true'
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          if [ -z "$NTFY_TOPIC" ]; then echo "NTFY_TOPIC secret is not set; skipping notification."; exit 0; fi
+          curl -sS --fail \
+            -H "Title: $(head -n1 /tmp/msg.txt)" \
+            -H "Tags: ship" \
+            -H "Click: https://bububua-eng.github.io/job-listing-aggregator-for-naval-architects/" \
+            --data-binary "$(tail -n +2 /tmp/msg.txt)" \
+            "https://ntfy.sh/$NTFY_TOPIC"

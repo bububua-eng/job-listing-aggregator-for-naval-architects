@@ -1,5 +1,7 @@
 # Job listing aggregator for naval architects
 
+Open jobs in India for naval architecture graduates across the whole marine field: ship design, survey and classification, shipyards, offshore and subsea, ship operations, government and defence, and teaching.
+
 ## 👉 [Open the job board](https://bububua-eng.github.io/job-listing-aggregator-for-naval-architects/)
 
 **https://bububua-eng.github.io/job-listing-aggregator-for-naval-architects/**
@@ -18,6 +20,8 @@ The board runs as a Claude artifact. Its link opens on a phone or a computer.
 | `site/jobs.json` | The job list the page loads. This is the master list. |
 | `scripts/merge_jobs.py` | Adds new jobs to `site/jobs.json`: skips duplicates, stamps the date added, removes expired listings |
 | `job-hunt/daily-search.md` | Instructions the daily scheduled search follows |
+| `scripts/new_jobs_message.py` | Writes the phone notification text for newly added jobs |
+| `.github/workflows/notify.yml` | Sends a phone notification through ntfy when new jobs are pushed |
 | `job-hunt/profile.md` | The search profile: target titles, skills, locations, experience band |
 | `job-hunt/jobs-YYYY-MM-DD.md` | The job list from each search run |
 
@@ -28,7 +32,7 @@ A scheduled Claude task runs every morning (about 7:45 AM India time). It:
 1. Searches LinkedIn, Naukri, government and PSU notices, company career sites and other boards, following `job-hunt/daily-search.md`.
 2. Adds new jobs with `scripts/merge_jobs.py` and pushes them, so GitHub Pages updates the site.
 3. Opens a GitHub issue listing the new jobs.
-4. Sends a notification to the owner's phone through the Claude app.
+4. Pushing new jobs runs `.github/workflows/notify.yml`, which sends a phone notification through the free ntfy app. Setup: install ntfy, subscribe to a private topic name, and save that name as the repository secret `NTFY_TOPIC`.
 
 On the site, newly found jobs show a **New** badge for three days, and the **New** filter lists only them.
 

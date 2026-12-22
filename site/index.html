@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Naval architect jobs</title>
-<meta name="claude:search" content="A mobile-friendly job board listing open naval architecture and ship design vacancies in India from LinkedIn, Naukri, government and PSU shipyard notifications and company career sites. Filter by source, location and experience, open the apply link, save or mark jobs applied, and refresh for newly found openings. Looks like a deep-sea blueprint with a hull lines drawing in the header.">
+<title>Naval architect &amp; marine jobs</title>
+<meta name="claude:search" content="A mobile-friendly job board listing open naval architecture and marine-field vacancies in India (ship design, survey and classification, shipyards, offshore, ship operations, defence and teaching) from LinkedIn, Naukri, government and PSU shipyard notifications and company career sites. Filter by field, source, location and experience, open the apply link, save or mark jobs applied, and refresh for newly found openings. Looks like a deep-sea blueprint with a hull lines drawing in the header.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -32,7 +32,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 button[disabled]{opacity:.6;cursor:progress}
 #status{font-size:14px;color:#cfe6f7;margin:10px 0 0;min-height:1.4em}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px}
-.bar .wrap{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:8px}
+.bar .wrap{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));gap:8px}
 input,select{font:inherit;font-size:16px;min-height:44px;width:100%;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 4px;max-width:1240px;margin:0 auto;scrollbar-width:none}
 .chips button{flex:none;background:var(--chip);color:var(--ink);font-weight:600;font-size:15px;padding:8px 14px}
@@ -67,7 +67,7 @@ dt{color:var(--mute)}dd{margin:0}
 .empty{text-align:center;color:var(--mute);padding:40px 0;grid-column:1/-1}
 footer{max-width:1240px;margin:0 auto;padding:0 16px 40px;font-size:14px;color:var(--mute)}
 footer h3{font-size:16px;color:var(--ink);margin:18px 0 4px}
-@media(max-width:720px){.bar .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}.bar .wrap #q{grid-column:1/-1}.bar select{padding:8px 6px;font-size:15px}
+@media(max-width:720px){.bar .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.bar .wrap #q{grid-column:1/-1}.bar select{padding:8px 6px;font-size:15px}
 header{padding-top:16px}header p{font-size:15px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;font-size:13px;line-height:1.25}.stats b{font-size:24px}
 .actions button{flex:1 1 150px;padding:10px 12px}.hull{max-height:70px}}
 @media(max-width:900px){.bar{position:static}}
@@ -77,8 +77,8 @@ header{padding-top:16px}header p{font-size:15px}.stats{display:grid;grid-templat
 <body>
 <header>
  <div class="wrap">
-  <h1>Naval architect jobs</h1>
-  <p>Ship design, hull and stability roles in India with applications still open. Collected from LinkedIn, Naukri, government and PSU shipyard notices, and company career sites.</p>
+  <h1>Naval architect &amp; marine jobs</h1>
+  <p>Open jobs in India for naval architecture graduates: ship design, survey and class, shipyards, offshore, ship operations, defence and teaching. Collected from LinkedIn, Naukri, government and PSU shipyard notices, and company career sites.</p>
   <div class="stats">
    <div><b id="sTotal">–</b>open listings</div>
    <div><b id="sGov">–</b>govt / PSU</div>
@@ -106,7 +106,8 @@ header{padding-top:16px}header p{font-size:15px}.stats{display:grid;grid-templat
 
 <div class="bar">
  <div class="wrap">
-  <input id="q" type="search" placeholder="Search title, company, skill (e.g. Maxsurf, stability)" aria-label="Search jobs">
+  <input id="q" type="search" placeholder="Search title, company, skill (e.g. surveyor, Maxsurf)" aria-label="Search jobs">
+  <select id="field" aria-label="Field"><option value="">All fields</option></select>
   <select id="loc" aria-label="Location"><option value="">All locations</option></select>
   <select id="exp" aria-label="Experience">
    <option value="">Any experience</option>
@@ -153,6 +154,14 @@ const daysLeft=j=>{const d=parseDay(j.last_date);return d?Math.round((d-today())
 const fmt=s=>{const d=parseDay(s);return d?d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):(s||'')};
 const minExp=j=>{const m=String(j.exp_asked||'').match(/(\d+(?:\.\d+)?)/);if(/fresher|0\s*-|trainee|apprentice/i.test(j.exp_asked||''))return 0;return m?+m[1]:null};
 const bucket=j=>{const s=(j.source||'').toLowerCase();if(j.category==='govt')return 'Govt / PSU';if(s.includes('live'))return 'Live search';if(s.includes('linkedin'))return 'LinkedIn';if(s.includes('naukri'))return 'Naukri';if(s.includes('company')||s.includes('workday')||s.includes('career'))return 'Company site';return 'Other boards'};
+const FIELDS=[['Survey & class',/survey|plan approval|class|statutory|specialist|register|warranty|load line/i],
+ ['Offshore & subsea',/offshore|subsea|fpso|mooring|floating|rig\b|installation|jack-?up|wind/i],
+ ['Teaching & research',/professor|faculty|lecturer|research|project associate|scientist|jrf/i],
+ ['Defence & services',/navy|coast guard|commandant|naval constructor|defence/i],
+ ['Ship operations',/superintendent|fleet|ship management|operations|\bport\b|harbou?r/i],
+ ['Shipyard & production',/apprentice|trainee|production|planning|fabrication|outfitting|qa|qc|yard|repair|dry ?dock|estimat/i],
+ ['Design & analysis',/./]];
+const fieldOf=j=>j.field||FIELDS.find(([,r])=>r.test(j.role+' '+(j.company_type||'')))[0];
 const cityOf=j=>String(j.location||'').split(/[,/;|]| or /)[0].trim();
 
 function merge(){
@@ -160,19 +169,22 @@ function merge(){
  for(const j of [...fileJobs,...dbJobs])if(j&&j.id&&safeUrl(j.url))map.set(j.id,j);
  jobs=[...map.values()].filter(j=>{const d=daysLeft(j);return d===null||d>=0});
  const locs=[...new Set(jobs.map(cityOf).filter(Boolean))].sort();
+ const fcur=$('field').value,fl=FIELDS.map(f=>f[0]).filter(f=>jobs.some(j=>fieldOf(j)===f));
+ $('field').innerHTML='<option value="">All fields</option>'+fl.map(f=>`<option${f===fcur?' selected':''}>${esc(f)}</option>`).join('');
  const cur=$('loc').value;
  $('loc').innerHTML='<option value="">All locations</option>'+locs.map(l=>`<option${l===cur?' selected':''}>${esc(l)}</option>`).join('');
  render();
 }
 
 function filtered(){
- const q=$('q').value.trim().toLowerCase(),loc=$('loc').value,ex=$('exp').value,so=$('sort').value;
+ const q=$('q').value.trim().toLowerCase(),loc=$('loc').value,fld=$('field').value,ex=$('exp').value,so=$('sort').value;
  let r=jobs.filter(j=>{
   if(src==='Saved'&&!saved.has(j.id))return false;
   if(src==='Applied'&&!applied.has(j.id))return false;
   if(src==='New'&&!isNew(j))return false;
   if(!['All','New','Saved','Applied'].includes(src)&&bucket(j)!==src)return false;
   if(loc&&cityOf(j)!==loc)return false;
+  if(fld&&fieldOf(j)!==fld)return false;
   if(ex){const m=minExp(j);if(m!==null&&m>+ex)return false}
   if(q&&!Object.values(j).join(' ').toLowerCase().includes(q))return false;
   return true});
@@ -185,7 +197,7 @@ function filtered(){
 
 function card(j){
  const d=daysLeft(j),b=bucket(j);
- const tags=[isNew(j)?'<span class="tag applied">New</span>':'',`<span class="tag${j.category==='govt'?' gov':''}">${esc(b)}</span>`,
+ const tags=[isNew(j)?'<span class="tag applied">New</span>':'',`<span class="tag ok">${esc(fieldOf(j))}</span>`,`<span class="tag${j.category==='govt'?' gov':''}">${esc(b)}</span>`,
   j.company_type?`<span class="tag">${esc(j.company_type)}</span>`:'',
   j.verified?'<span class="tag ok">Date confirmed</span>':'<span class="tag warn">Check date</span>',
   d!==null&&d<=7?`<span class="tag gov">${d===0?'Closes today':'Closes in '+d+' day'+(d>1?'s':'')}</span>`:'',
@@ -238,7 +250,7 @@ async function liveSearch(){
  if(!sample)return;
  const b=$('live');b.disabled=true;$('status').textContent='Searching the web for new naval architect openings. This can take a minute…';
  const known=jobs.map(j=>j.url).slice(0,80).join('\n');
- const prompt=`Today is ${today().toDateString()}. Find CURRENTLY OPEN job vacancies in India (or Gulf/Singapore roles open to Indian applicants) for naval architects / ship design / hull structural / stability engineers, 0-5 years experience. Look at LinkedIn jobs, Naukri, Indeed India, government and PSU shipyards (Cochin Shipyard, Mazagon Dock, GRSE, Hindustan Shipyard, Goa Shipyard, Indian Navy, IRS, DRDO), classification societies and ship design firms. Skip any job whose URL is in this list:\n${known}\nOnly include jobs you found in search results with a real https URL. Do not invent anything. Return ONLY a JSON array (max 10) of objects with keys: role, company, company_type, category ("govt" or "private"), location, exp_asked, qualification, posted (as shown, e.g. "3 days ago"), last_date (YYYY-MM-DD or ""), url, jd_text (2-3 sentence summary), notes.`;
+ const prompt=`Today is ${today().toDateString()}. Find CURRENTLY OPEN job vacancies in India (or Gulf/Singapore roles open to Indian applicants) that a naval architecture graduate with 0-5 years experience qualifies for: ship design, hull structure, stability, marine/class surveyor, plan approval, shipyard production and trainee posts, offshore/subsea, technical superintendent, government/PSU/defence and teaching posts. Look at LinkedIn jobs, Naukri, Indeed India, government and PSU shipyards (Cochin Shipyard, Mazagon Dock, GRSE, Hindustan Shipyard, Goa Shipyard, Indian Navy, IRS, DRDO), classification societies and ship design firms. Skip any job whose URL is in this list:\n${known}\nOnly include jobs you found in search results with a real https URL. Do not invent anything. Return ONLY a JSON array (max 10) of objects with keys: role, company, company_type, category ("govt" or "private"), location, exp_asked, qualification, posted (as shown, e.g. "3 days ago"), last_date (YYYY-MM-DD or ""), url, jd_text (2-3 sentence summary), notes.`;
  try{
   const res=await sample.json(prompt,{webSearch:true,modelTier:'default'});
   const arr=(Array.isArray(res)?res:res?.jobs||[]).filter(j=>j&&safeUrl(j.url)&&!jobs.some(k=>k.url===j.url));
@@ -270,11 +282,11 @@ $('list').addEventListener('click',async e=>{
  if(a==='copy'&&j){const t=`${j.role} — ${j.company}\nLocation: ${j.location}\nExperience: ${j.exp_asked}\n${j.last_date?'Last date: '+fmt(j.last_date)+'\n':''}${j.jd_text}\nApply: ${j.url}`;try{await navigator.clipboard.writeText(t);btn.textContent='Copied'}catch{btn.textContent='Copy failed'}setTimeout(()=>btn.textContent='Copy details',1500)}
 });
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button[data-src]');if(b){src=b.dataset.src;render()}});
-for(const id of['q','loc','exp','sort'])$(id).addEventListener('input',render);
+for(const id of['q','field','loc','exp','sort'])$(id).addEventListener('input',render);
 $('refresh').addEventListener('click',refresh);
 $('live').addEventListener('click',liveSearch);
 
-addEventListener('claude:export',e=>e.detail.setRows('#list',filtered().map(j=>({Role:j.role,Company:j.company,Source:bucket(j),Location:j.location,Experience:j.exp_asked,Posted:j.posted,'Last date':j.last_date,Description:j.jd_text,Link:j.url}))));
+addEventListener('claude:export',e=>e.detail.setRows('#list',filtered().map(j=>({Role:j.role,Company:j.company,Field:fieldOf(j),Source:bucket(j),Location:j.location,Experience:j.exp_asked,Posted:j.posted,'Last date':j.last_date,Description:j.jd_text,Link:j.url}))));
 
 refresh();
 (async()=>{
