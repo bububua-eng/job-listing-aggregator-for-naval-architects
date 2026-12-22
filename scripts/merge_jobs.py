@@ -105,7 +105,7 @@ def main():
         json.dump(data, f, ensure_ascii=False, indent=0)
 
     if args.summary:
-        lines = [f"{len(added)} new naval architect job(s) found on {today}.", ""]
+        lines = [f"{len(added)} new marine job(s) found on {today}.", ""]
         for j in added:
             bits = [j.get("location"), j.get("exp_asked"), f"last date {j['last_date']}" if j.get("last_date") else ""]
             lines.append(f"- **{j['role']}** at {j['company']} ({', '.join(b for b in bits if b)}) — [open]({j['url']})")
