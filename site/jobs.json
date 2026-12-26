@@ -1,6 +1,28 @@
 {
-"updated": "22 Dec 2026",
+"updated": "26 Dec 2026",
 "jobs": [
+{
+"role": "Marine Project Engineer",
+"company": "Navalt Solar & Electric Boats",
+"url": "https://navaltboats.com/careers/mar-prj-eng",
+"company_type": "Boatbuilder (solar/electric vessels)",
+"category": "private",
+"source": "Company site",
+"field": "Shipyard & production",
+"location": "Kochi, Kerala",
+"exp_asked": "2+ years (Foundit copy: 2–4 years)",
+"qualification": "B.Tech/B.E. in Mechanical, Marine Engineering or Naval Architecture",
+"salary": "₹20,000–30,000 per month",
+"posted": "not shown",
+"verified": false,
+"jd_text": "Full-time role planning, coordinating and supervising marine construction, shipbuilding and repair projects. Includes supporting quality control, coordinating class/statutory inspections (IRS, KIV) and planning subcontractor manpower. Asks for at least two years of marine, shipbuilding or ship repair experience.",
+"notes": "Seen only in search results for Navalt's careers page; posting date and open status not confirmed. Kerala candidates preferred.",
+"alternates": [
+"https://www.foundit.in/job/marine-project-engineer-navalt-india-45179301"
+],
+"added": "2026-12-26",
+"id": "navalt-solar-electric-boats-marine-project-engineer-16a43"
+},
 {
 "role": "Technical Superintendent – Container",
 "company": "Bernhard Schulte Shipmanagement (India)",
