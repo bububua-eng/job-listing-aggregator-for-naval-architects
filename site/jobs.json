@@ -1,6 +1,24 @@
 {
-"updated": "26 Dec 2026",
+"updated": "27 Dec 2026",
 "jobs": [
+{
+"role": "Naval Architect",
+"company": "Kannamwar Engineering LLP",
+"url": "https://www.foundit.in/job/naval-architect-kannamwar-engineering-ernakulam-46524240",
+"company_type": "Marine & offshore engineering consultancy",
+"category": "private",
+"source": "Other boards",
+"field": "Design & analysis",
+"location": "Ernakulam (Kochi), Kerala",
+"exp_asked": "not stated",
+"qualification": "Bachelor's in Naval Architecture, Marine Engineering or related field",
+"posted": "not shown",
+"verified": false,
+"jd_text": "Full-time, on-site naval architect role doing structural analysis and calculations for vessel and offshore projects to DNV, ABS and IRS standards. Asks for a bachelor's in naval architecture, marine engineering or a related field and experience with naval and structural engineering software.",
+"notes": "Seen only in search results for the Foundit listing; posting date, experience required and open status not confirmed.",
+"added": "2026-12-27",
+"id": "kannamwar-engineering-llp-naval-architect-16975"
+},
 {
 "role": "Marine Project Engineer",
 "company": "Navalt Solar & Electric Boats",
@@ -374,28 +392,6 @@
 "notes": "Most sites give 6 Jan 2027 as the last date, but some say 16 Jan 2027 (tentative). Check the official notice on mazagondock.in.",
 "verified": false,
 "id": "mazagon-dock-shipbuilders-ltd-mdl-engineering-graduate-appre-edeb7"
-},
-{
-"category": "govt",
-"source": "Govt / PSU",
-"company_type": "Govt / PSU",
-"role": "Graduate / Technician Apprentice (Naval Architecture eligible)",
-"company": "Garden Reach Shipbuilders & Engineers (GRSE)",
-"location": "Kolkata, West Bengal",
-"exp_asked": "Fresher (apprenticeship)",
-"qualification": "Engineering degree/diploma incl. Naval Architecture & Shipbuilding, Ocean Engg",
-"posted": "Advt APP:01/26",
-"posted_date": "2026-12-01",
-"last_date": "2026-12-26",
-"url": "https://www.karmasandhan.com/grse-apprentice-and-hr-trainee-recruitment/",
-"alternates": [
-"https://govtserviceinfo.com/grse-apprentice-recruitment-2026/",
-"https://www.karnatakacareers.org/grse-recruitment-2026-apply-online-for-211-apprentices-posts/"
-],
-"jd_text": "Notification APP:01/26 for 211 training openings in 2026-27 (205 apprentices + 6 HR trainees). Naval Architecture is among the eligible engineering branches. Apprentices are selected on academic merit.",
-"notes": "Only one source gives the 26 Dec 2026 closing date. Confirm it on grse.in.",
-"verified": false,
-"id": "garden-reach-shipbuilders-engineers-grse-graduate-technician-d7f8f"
 },
 {
 "category": "govt",
