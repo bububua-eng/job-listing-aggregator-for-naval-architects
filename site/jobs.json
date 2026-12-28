@@ -1,6 +1,30 @@
 {
-"updated": "27 Dec 2026",
+"updated": "28 Dec 2026",
 "jobs": [
+{
+"role": "SSC Officer – Naval Constructor (Jan 2028 course)",
+"company": "Indian Navy",
+"url": "https://www.freejobalert.com/articles/indian-navy-ssc-officer-recruitment-2027-3094078",
+"company_type": "Defence",
+"category": "govt",
+"source": "Govt / PSU",
+"field": "Defence & services",
+"location": "All India (training at INA Ezhimala)",
+"exp_asked": "Fresher",
+"qualification": "BE/B.Tech with at least 60% marks in Mechanical, Civil, Marine, Ship Building, Aeronautical, Naval Architecture or Ocean Engineering",
+"salary": "not stated",
+"posted": "notification reported 25 Dec 2026",
+"last_date": "2027-02-04",
+"verified": false,
+"jd_text": "Short Service Commission officer entry for the January 2028 (ST 28) course; the Naval Constructor branch accepts naval architecture graduates. Selection is by shortlisting on degree marks, SSB interview and medical exam, with no application fee. Per the notification as reported, Naval Constructor candidates must be born between 2 Jan 2003 and 1 Jul 2008.",
+"notes": "Applications open 1 Jan 2027 and close 4 Feb 2027 per several aggregator sites; about 270 tentative vacancies across all branches. Confirm on joinindiannavy.gov.in.",
+"alternates": [
+"https://ssbcrackexams.com/indian-navy-releases-ssc-officer-notification-for-270-tentative-vacancies-in-january-2028-course/",
+"https://www.ssbcrack.com/2026/12/indian-navy-ssc-officers-recruitment-2027.html"
+],
+"added": "2026-12-28",
+"id": "indian-navy-ssc-officer-naval-constructor-jan-2028-course-6e1ab"
+},
 {
 "role": "Naval Architect",
 "company": "Kannamwar Engineering LLP",
@@ -392,28 +416,6 @@
 "notes": "Most sites give 6 Jan 2027 as the last date, but some say 16 Jan 2027 (tentative). Check the official notice on mazagondock.in.",
 "verified": false,
 "id": "mazagon-dock-shipbuilders-ltd-mdl-engineering-graduate-appre-edeb7"
-},
-{
-"category": "govt",
-"source": "Govt / PSU",
-"company_type": "Govt / PSU",
-"role": "Assistant Commandant – Technical (Engineering), 2028 batch",
-"company": "Indian Coast Guard",
-"location": "All India",
-"exp_asked": "Fresher (age 21–25)",
-"qualification": "B.E./B.Tech incl. Naval Architecture, Mechanical, Marine",
-"salary": "₹56,100 basic (Level 10)",
-"posted": "14 Dec 2026",
-"posted_date": "2026-12-14",
-"last_date": "2026-12-27",
-"url": "https://ssbcrackexams.com/indian-coast-guard-assistant-commandant-2028-notification-170-vacancies-applications-open-december-14/",
-"alternates": [
-"https://www.freejobalert.com/articles/indian-coast-guard-assistant-commandant-recruitment-2026-3088228"
-],
-"jd_text": "About 170 Group A vacancies across General Duty and Technical (Engineering). Naval Architecture graduates are eligible for the Technical branch. Selection: CGCAT (tentatively 16 Jan 2027), Preliminary and Final Selection Boards, medicals. Apply at joinindiancoastguard.cdac.in.",
-"notes": "Most sources give 27 Dec 2026 as the last date. One gives 15 Jan 2027.",
-"verified": false,
-"id": "indian-coast-guard-assistant-commandant-technical-engineerin-59185"
 },
 {
 "category": "govt",
