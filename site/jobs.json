@@ -1,6 +1,49 @@
 {
-"updated": "28 Dec 2026",
+"updated": "31 Dec 2026",
 "jobs": [
+{
+"role": "Integrity Marine Engineer",
+"company": "Quest Global",
+"url": "https://jobs.imarest.org/job/integrity-marine-engineer-23722",
+"company_type": "Engineering services",
+"category": "private",
+"source": "Other boards",
+"field": "Offshore & subsea",
+"location": "Bengaluru, Karnataka",
+"exp_asked": "0–5 years",
+"qualification": "Bachelor's in Naval Architecture / Ocean / Offshore / Marine Engineering",
+"posted": "not shown",
+"verified": false,
+"jd_text": "Integrity role managing inspection data for floating offshore assets (FPSO, FSO, TLP, CALM buoy) using GE APM and CMMS software. Asks for knowledge of FPSOs, FSOs, SPARs, TLPs, marine offloading hoses, CALM buoys and marine machinery.",
+"notes": "Seen only in search results for the IMarEST job board; posting date and open status not confirmed. Related Quest Global listings ask for 5 or 10–15 years, so check the level on the Quest Global careers site.",
+"alternates": [
+"https://www.mncjobsindia.com/jobs/integrity-engineer-marine-ka-5123780"
+],
+"added": "2026-12-31",
+"id": "quest-global-integrity-marine-engineer-61a5c"
+},
+{
+"role": "Surveyor Technical Trainee",
+"company": "DNV",
+"url": "https://kalingauniversity.prosple.com/graduate-employers/dnv-india/jobs-internships/surveyor-technical-trainee",
+"company_type": "Classification society",
+"category": "private",
+"source": "Other boards",
+"field": "Survey & class",
+"location": "India (Mumbai / all India)",
+"exp_asked": "Fresh graduate (one copy says 1 year)",
+"qualification": "Degree in Naval Architecture, Marine or Mechanical Engineering (master's-level preferred)",
+"posted": "not shown",
+"verified": false,
+"jd_text": "Trainee surveyor programme for young graduates working with shipyards, material and equipment manufacturers and ships in operation, leading to a permanent position with DNV India. Prefers a naval architecture, marine or mechanical engineering degree with strong academic results and good English.",
+"notes": "Seen only in search results for aggregator copies; posting date and open status not confirmed. Check jobs.dnv.com for the live posting.",
+"alternates": [
+"https://mytat.org/job-listing/surveyor-technical-trainee-361659",
+"https://www.mncjobsindia.com/jobs/surveyor-technical-trainee-mumbai-3449455"
+],
+"added": "2026-12-31",
+"id": "dnv-surveyor-technical-trainee-e2c2d"
+},
 {
 "role": "SSC Officer – Naval Constructor (Jan 2028 course)",
 "company": "Indian Navy",
@@ -290,24 +333,6 @@
 "verified": false,
 "added": "2026-12-22",
 "id": "mcdermott-international-associate-naval-architect-0e265"
-},
-{
-"role": "Offshore Installation Naval Analysis Architect",
-"company": "Saipem (Abu Dhabi)",
-"url": "https://energynews.pro/en/jobs/offshore-installation-naval-analysis-architect-saipem-47527",
-"company_type": "Offshore EPC",
-"category": "private",
-"source": "Other boards",
-"field": "Offshore & subsea",
-"location": "Abu Dhabi, UAE",
-"exp_asked": "5 yrs",
-"qualification": "Master's in Naval Architecture",
-"last_date": "2026-12-30",
-"jd_text": "Mooring, lifting, transport and float-over analysis for offshore installation, with OrcaFlex, Offpipe and Mathcad.",
-"notes": "Closing date reported by a search summary; jobs.saipem.com could not be opened.",
-"verified": false,
-"added": "2026-12-22",
-"id": "saipem-abu-dhabi-offshore-installation-naval-analysis-archit-9702b"
 },
 {
 "role": "Naval Architect Engineer",
