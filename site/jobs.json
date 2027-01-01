@@ -1,6 +1,46 @@
 {
-"updated": "31 Dec 2026",
+"updated": "1 Jan 2027",
 "jobs": [
+{
+"role": "Ship Design Engineer (Hull Structure)",
+"company": "Aviyana Ventures Engineering",
+"url": "https://www.jobaaj.com/job/aviyana-ventures-engineering-bengaluru-1-to-2-years-255566",
+"company_type": "Ship detail design services",
+"category": "private",
+"source": "Other boards",
+"field": "Design & analysis",
+"location": "Bengaluru, Karnataka",
+"exp_asked": "2–4 years (B.E./B.Tech/B.Sc Shipbuilding)",
+"qualification": "B.E./B.Tech or B.Sc Shipbuilding (or ITI draftsman with 8–10 years)",
+"posted": "not shown",
+"verified": false,
+"jd_text": "Two permanent roles doing Cadmatic-Hull detail design for commercial and naval projects. Duties include modelling curved and planar hulls, producing unit-wise production and assembly drawings, generating CNC cutting programs and providing weight and centre-of-gravity data.",
+"notes": "Seen only in search results for the Jobaaj listing; posting date and open status not confirmed.",
+"added": "2027-01-01",
+"id": "aviyana-ventures-engineering-ship-design-engineer-hull-struc-a54d4"
+},
+{
+"role": "Surveyor II",
+"company": "American Bureau of Shipping (ABS)",
+"url": "https://www.bayt.com/en/india/jobs/surveyor-ii-75373035/",
+"company_type": "Classification society",
+"category": "private",
+"source": "Other boards",
+"field": "Survey & class",
+"location": "Mumbai, Maharashtra",
+"exp_asked": "3 years as Surveyor I, or 5 years in marine engineering/survey",
+"qualification": "not shown",
+"posted": "not shown",
+"last_date": "2027-02-27",
+"verified": false,
+"jd_text": "Intermediate-level class surveyor role, working under the guidance of experienced ABS surveyors, examining and reporting on vessels and marine structures during and after construction for compliance with ABS class requirements.",
+"notes": "The date 2027/02/27 appears on the Bayt listing and is taken as the closing date; not confirmed on the ABS careers site. Mumbai location comes from a Jooble copy of the same role.",
+"alternates": [
+"https://in.jooble.org/jdp/-6797072647500723787"
+],
+"added": "2027-01-01",
+"id": "american-bureau-of-shipping-abs-surveyor-ii-4cf62"
+},
 {
 "role": "Integrity Marine Engineer",
 "company": "Quest Global",
@@ -464,28 +504,6 @@
 "jd_text": "Two contract Assistant Professor posts in Naval Architecture. Apply online at recruit.cusat.ac.in by 9 Jan 2027 and send the hard copy to the Registrar by 16 Jan 2027. Fee ₹950 (Gen) / ₹195 (SC/ST).",
 "notes": "Needs an M.Tech.",
 "id": "cusat-dept-of-ship-technology-assistant-professor-naval-arch-795fb"
-},
-{
-"category": "govt",
-"source": "Govt / PSU",
-"company_type": "Govt / PSU",
-"role": "Project Research Associate – Marine energy / greener shipping",
-"company": "Indian Maritime University, Mumbai Port Campus",
-"location": "Mumbai, Maharashtra",
-"exp_asked": "Not specified (research post)",
-"qualification": "B.Tech/M.Tech Marine / Naval Architecture / Ocean Engg or related",
-"salary": "₹58,000/month",
-"posted": "6 Dec 2026",
-"posted_date": "2026-12-06",
-"last_date": "2026-12-31",
-"verified": true,
-"url": "https://www.facultyplus.com/project-research-associate-recruitment-2026-at-imu-mumbai-port-campus/",
-"alternates": [
-"https://www.freejobalert.com/articles/imu-project-research-associate-recruitment-2026-3088282"
-],
-"jd_text": "One contract research post on marine energy systems and greener shipping. Six months to start, extendable, with an option to register for a PhD at IMU. Apply by emailing your CV by 31 Dec 2026, 6 PM. Selection is by in-person interview.",
-"notes": "Sources word the qualification differently. Check the official PDF on imu.edu.in.",
-"id": "indian-maritime-university-mumbai-port-campus-project-resear-d6396"
 },
 {
 "category": "govt",
