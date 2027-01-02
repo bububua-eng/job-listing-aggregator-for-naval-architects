@@ -1,6 +1,45 @@
 {
-"updated": "1 Jan 2027",
+"updated": "2 Jan 2027",
 "jobs": [
+{
+"role": "Piping Design Engineer",
+"company": "VSL Marine Technology",
+"url": "https://www.foundit.in/job/piping-design-engineer-vsl-marine-technology-private-limited-mumbai-53694378",
+"company_type": "Marine & offshore design",
+"category": "private",
+"source": "Other boards",
+"field": "Design & analysis",
+"location": "Navi Mumbai, Maharashtra",
+"exp_asked": "3–5 years (per Weekday copy)",
+"qualification": "Diploma or degree in Mechanical Engineering (per Weekday copy)",
+"posted": "not shown",
+"verified": false,
+"jd_text": "Piping system design for marine vessels and offshore platforms, including support for design reviews and client meetings. Lists AutoCAD, CAESAR II and knowledge of DNV, ABS and LR class rules.",
+"notes": "Seen only in search results for Foundit and Weekday copies; posting date and open status not confirmed. The Weekday copy asks for a mechanical degree, so check that naval architecture graduates are accepted.",
+"alternates": [
+"https://jobs.weekday.works/piping-design-engineer-at-vsl-marine-technology-4413676374"
+],
+"added": "2027-01-02",
+"id": "vsl-marine-technology-piping-design-engineer-218c3"
+},
+{
+"role": "Piping Project Engineer",
+"company": "Maya Marine & Logistics",
+"url": "https://www.foundit.in/job/piping-project-engineer-maya-marine-logistics-bhavnagar-55505093",
+"company_type": "Marine services / shipyard contractor",
+"category": "private",
+"source": "Other boards",
+"field": "Shipyard & production",
+"location": "Pipavav Shipyard, Gujarat",
+"exp_asked": "not shown",
+"qualification": "not shown",
+"posted": "not shown",
+"verified": false,
+"jd_text": "Full-time site role in marine operations at Pipavav Shipyard executing shipbuilding piping work. Asks for knowledge of marine piping systems, pipe fabrication, installation and welding, and hydrotesting, flushing and commissioning. Accommodation and meals provided.",
+"notes": "Seen only in search results for the Foundit listing; posting date, experience and open status not confirmed.",
+"added": "2027-01-02",
+"id": "maya-marine-logistics-piping-project-engineer-c714f"
+},
 {
 "role": "Ship Design Engineer (Hull Structure)",
 "company": "Aviyana Ventures Engineering",
@@ -391,31 +430,6 @@
 "verified": false,
 "added": "2026-12-22",
 "id": "seatrium-naval-architect-engineer-5c148"
-},
-{
-"role": "Project Assistant – Mooring Analysis of Floating Structure",
-"company": "IIT Kharagpur, Dept of Ocean Engg & Naval Architecture",
-"url": "https://erp.iitkgp.ac.in/SricWeb/temporaryJobs.htm",
-"company_type": "Academic (sponsored project)",
-"category": "govt",
-"field": "Teaching & research",
-"location": "Kharagpur, West Bengal",
-"exp_asked": "Not stated (temporary project post)",
-"qualification": "Engineering graduate (sources differ; check the advert)",
-"salary": "Up to ₹30,000/month",
-"posted": "18 Dec 2026",
-"posted_date": "2026-12-18",
-"last_date": "2027-01-01",
-"jd_text": "One temporary project post on mooring analysis of a floating structure, sponsored by Quantsolar Technologies. Advt no. IIT/SRIC/C/MALS/2026/101. Apply online through the SRIC temporary-jobs portal, quoting the advert number.",
-"notes": "Details and last date come from aggregators; confirm eligibility in the official advert.",
-"alternates": [
-"https://www.freejobalert.com/articles/iit-kharagpur-project-assistant-pa-recruitment-2026-3091921",
-"https://www.mysarkarinaukri.com/find/indian-institute-technology-kharagpur-jobs/173263"
-],
-"source": "Govt / PSU",
-"verified": false,
-"added": "2026-12-22",
-"id": "iit-kharagpur-dept-of-ocean-engg-naval-architecture-project-aa808"
 },
 {
 "role": "Executive Trainee (Naval Architecture) 2026-27",
